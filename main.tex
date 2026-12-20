@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={A counterexample to Farr's conditional negative correlation conjecture}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Pp}{\mathbb P}
+\title{A counterexample to Farr's conditional negative correlation conjecture}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Colour the vertices of a graph independently and uniformly from a fixed
+palette. Condition on three designated colours having independent
+colour classes. We construct a finite simple graph on which the events
+that two further colour classes are independent are positively
+correlated under this conditioning. This disproves a conjecture of
+Farr recorded by Kahn and Neiman. A clique of eight vertices in the
+base graph of a blow-up prescribes eight sign vectors.
+Comparing sums of three, four and five vectors gives the strict inequality.
+\end{abstract}
+
+\section{The conditional inequality}
+
+Let $G$ be a finite simple graph. Each vertex independently receives
+one of $n$ ordinary colours, each with probability $p$, or an extra
+symbol with probability $1-np$, where $0\le p\le 1/n$.
+For a set $T$ of ordinary colours let $\A_T$ be the event that
+each colour in $T$ has an independent colour class.
+Farr's conjecture, in the formulation of Kahn and Neiman
+\cite[Conjecture~18, p.~17]{KN}, asks whether
+\begin{equation}\label{eq:farr}
+ \Pp(\A_I\cap\A_J\mid\A_K)
+ \le \Pp(\A_I\mid\A_K)\Pp(\A_J\mid\A_K)
+\end{equation}
+holds for pairwise disjoint $I,J,K$ whenever $\Pp(\A_K)>0$.
+Kahn and Neiman give a counterexample to a stronger proposal of Welsh
+in which any downward closed family may replace the independent sets.
+They leave the graph case open.
+
+Write $f_k=\Pp(\A_T)$ for $|T|=k$, which is well defined
+by symmetry. We will use
+\[
+ q=10^6,\qquad n=q,\qquad p=1/q.
+\]
+There is no mass on the extra symbol.
+\begin{theorem}\label{thm:main}
+For each integer $M\ge 10^9$ there is a simple graph on
+$M(80q+1630)$ vertices such that
+\[
+ f_3 f_5 > f_4^2 .
+\]
+In particular, \eqref{eq:farr} fails for $K=\{1,2,3\}$,
+$I=\{4\}$ and $J=\{5\}$.
+\end{theorem}
+Indeed, $f_3>0$ since every vertex can receive colour $6$.
+The two sides of \eqref{eq:farr} for the indicated sets are
+$f_5/f_3$ and $(f_4/f_3)^2$. One may also merge all but the
+first five colours into the extra symbol, obtaining the same violation
+with $n=5$ and $p=10^{-6}$.
+
+The bivariate chromatic polynomial of Dohmen, P\"onitz and Tittmann
+\cite[p.~69]{DPT} counts colourings from $q$ colours with $k$
+designated colours required to have independent classes. Thus
+$P(G;q,k)=q^{|V(G)|} f_k$ in the uniform model. The theorem gives
+a failure of log-concavity in $k$ for fixed $q$.
+Seymour's counterexample \cite{Seymour} concerns log-concavity
+along the diagonal $P(G;q,q)$, where every colour is restricted
+and the palette size varies. A common feature is the use of
+blow-ups of a fixed graph, with six parts in Seymour's construction
+as described in \cite[Theorem~1.2]{Fadnavis}.
+
+\section{Encoding signs in a graph}
+
+Use the $40$ coordinates in
+\[
+ \C=\{0,1,2,3\}\times \binom{\{0,1,2,3,4\}}{2}.
+\]
+Define three vectors $A_i$ for $0\le i<3$ and five vectors $B_j$
+for $0\le j<5$ in $\{-1,1\}^{\C}$ by
+\[
+ A_i(a,F)=1-2\mathbf{1}_{a=i},\qquad
+ B_j(a,F)=1-2\mathbf{1}_{j\in F}.
+\]
+Each has squared norm $40$. For distinct indices within each family,
+and all indices across families, their inner products satisfy
+\begin{equation}\label{eq:gram}
+ \langle A_i,A_{i'}\rangle=0,\qquad
+ \langle B_j,B_{j'}\rangle=-8,\qquad
+ \langle A_i,B_j\rangle=4 .
+\end{equation}
+Two distinct $A$'s disagree on $20$ coordinates. Two distinct
+$B$'s disagree on $24$, since six pairs $F$ contain exactly one
+of the two indices. For the last identity, the two signs depend on
+different factors of $\C$ and have respective means $1/2$ and $1/5$.
+
+Build a base graph $H$ on $88$ vertices, called types.
+Each coordinate $c$ gives a pair of adjacent sign types $(c,+1)$
+and $(c,-1)$, each of weight $q$. There are also eight
+\emph{selectors}, one for each vector $A_i$ and $B_j$, of weights
+$210$ and $200$ respectively. Join all distinct selectors to one another.
+Join the selector for $v$ to $(c,-v(c))$ for every $c$.
+There are no other edges. To form $G$, replace each type $t$ by
+an independent set of $M w_t$ vertices, where $w_t$ is its weight.
+Join two such parts completely if their types are adjacent in $H$
+and leave them nonadjacent otherwise. This gives the claimed order,
+since the selector weights sum to $1630$.
+
+An independent set in $H$ uses at most one selector and at most one
+sign at each coordinate. We can enlarge it to use exactly one sign
+at every coordinate. If it contains a selector, its vector determines
+all these signs. Otherwise we can choose the missing signs freely.
+We call an independent set with exactly one sign at each coordinate
+a \emph{support}. Different colours may use the same support.
+
+\section{The cost of prescribing supports}
+
+Fix $k\in\{3,4,5\}$ designated colours. Choose a support $U_i$ for
+each of them and let $E$ be the event that every occurrence of
+colour $i$ is in a part whose type belongs to $U_i$. All remaining
+colours may be used everywhere. Write
+\[
+ m_t=\#\{i:t\notin U_i\},\qquad
+ L=\sum_{t\in V(H)} w_t\bigl[-\log(1-m_t/q)\bigr].
+\]
+Independence across vertices gives
+\begin{equation}\label{eq:cost}
+ \Pp(E)=\prod_{t\in V(H)}(1-m_t/q)^{M w_t}=\exp(-ML).
+\end{equation}
+Every such $E$ forces the designated colour classes to be independent.
+Conversely, if these classes are independent, the types actually
+used by each colour form an independent set in $H$, since adjacent
+types are completely joined in $G$. Enlarge those sets to supports.
+Thus the event measured by $f_k$ is a union of at most $2^{88k}$
+events of the form \eqref{eq:cost}. We will use a single event
+for each of $k=3,5$ and a union bound for $k=4$.
+
+Let $S$ be the sum of the $k$ sign vectors specified by the supports.
+Let $u$ count supports with no selector and $b$ those with a $B$
+selector, counting multiplicities. Put
+\[
+ D=210u+10b,\qquad W=10k^2+D+\frac{\norm{S}^2}{4}.
+\]
+\begin{lemma}\label{lem:cost}
+For every choice of the supports,
+\[
+ L=40k+\frac{1420k+W+\varepsilon}{q},
+ \qquad 0\le\varepsilon\le 1/10 .
+\]
+\end{lemma}
+\begin{proof}
+For $0\le x\le 5/q$,
+\[
+ x+x^2/2\le -\log(1-x)\le x+x^2/2+x^3.
+\]
+Indeed, integrate $1/(1-t)=1+t+t^2/(1-t)$ from $0$ to $x$,
+using $1/(1-t)\le 2$ on this interval.
+
+For the two sign types at $c$ the missing counts are
+$(k-S(c))/2$ and $(k+S(c))/2$. Their combined linear and quadratic
+terms, including the weight $q$, are
+\[
+ k+\frac{k^2+S(c)^2}{4q}.
+\]
+Summing over $c$ gives $40k+(10k^2+\norm{S}^2/4)/q$.
+For the selectors keep only the linear term.
+Each support excludes selector weight $1630-210=1420$ if it
+uses an $A$, another $10$ if it uses a $B$ instead, and an extra
+$210$ over the baseline if it has no selector. Their total linear
+term is therefore $(1420k+D)/q$.
+All omitted terms are nonnegative. The bounds above give
+\[
+ 0\le q\varepsilon\le
+ 80\cdot 5^3+1630\left(\frac{5^2}{2}+\frac{5^3}{q}\right)
+ <\frac{q}{10},
+\]
+as required.
+\end{proof}
+
+\section{Comparing three, four and five colours}
+
+The paired signs make the leading term of $L$ independent of the
+choice of supports. At the next order the $B$ selectors cost more
+than the $A$ selectors, but their negative pairwise inner products
+make a sum of five distinct $B$'s particularly short.
+The following comparison is the reason for the difference of
+$10$ between the selector weights.
+
+\begin{lemma}\label{lem:middle}
+There are supports giving $W=120$ for $k=3$ and $W=310$ for $k=5$.
+Every choice for $k=4$ has $W\ge216$.
+\end{lemma}
+\begin{proof}
+Use each $A$ once for $k=3$, giving $\norm{S}^2=120$ and $D=0$.
+Use each $B$ once for $k=5$, giving
+$\norm{S}^2=5\cdot40-2\binom{5}{2}\cdot8=40$ and $D=50$.
+These give the stated values of $W$.
+
+Now let $k=4$. If $u\ge1$ then $D\ge210$ already suffices.
+Otherwise let $r$ count unordered pairs of positions carrying the
+same $A$ selector. By \eqref{eq:gram}, even with repetitions among
+the $B$'s, we have
+\[
+ \norm{S}^2+40b
+ \ge 160+80r+8b(4-b)-16\binom{b}{2}+40b .
+\]
+Here the $160$ comes from the four diagonal terms, and each pair
+of $B$'s has inner product at least $-8$. If $b=0$ then $r\ge1$
+since there are just three $A$'s. Using $r\ge0$ otherwise gives
+\[
+\begin{array}{c|rrrrr}
+ b&0&1&2&3&4\\ \hline
+ \text{lower bound on }\norm{S}^2+40b&240&224&256&256&224 .
+\end{array}
+\]
+Thus $W\ge160+224/4=216$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $L_3,L_5$ be the costs for the supports just constructed and
+let $L_4$ be the least cost among all choices for four colours.
+By Lemmas~\ref{lem:cost} and~\ref{lem:middle},
+\[
+ 2L_4-L_3-L_5
+ \ge \frac{2\cdot216-120-310-2/10}{q}
+ =\frac{9}{5q}.
+\]
+The covering argument in Section~3 gives
+\[
+ f_3 f_5\ge e^{-M(L_3+L_5)},\qquad
+ f_4^2\le 2^{704}e^{-2ML_4}.
+\]
+Since $9M/(5q)\ge1800>704\log 2$, the first lower bound strictly
+exceeds the second upper bound.
+\end{proof}
+
+\section*{Scope of the formalization}
+The accompanying Lean~4 project treats the single finite instance
+$M=10^9$, with the uniform distribution on all vertex colourings
+from $10^6$ colours. Its entry point is \texttt{Farr.counterexample}.
+The proof above is independent of the formalization.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed all proofs, wrote the manuscript
+and the Lean code, and conducted the internal reviews.
+There has been no independent human verification.
+
+\begin{thebibliography}{4}
+\raggedright
+\bibitem{DPT}
+K.~Dohmen, A.~P\"onitz and P.~Tittmann,
+\href{https://dmtcs.episciences.org/articles/335/download}{\emph{A new
+two-variable generalization of the chromatic polynomial}},
+Discrete Math. Theor. Comput. Sci. \textbf{6} (2003), 69--90.
+
+\bibitem{Fadnavis}
+S.~Fadnavis,
+\emph{On Brenti's conjecture about the log-concavity of the chromatic polynomial},
+\href{https://arxiv.org/abs/1104.0707v4}{arXiv:1104.0707v4}, p.~2.
+
+\bibitem{KN}
+J.~Kahn and M.~Neiman,
+\emph{Conditional negative association for competing urns},
+Random Structures Algorithms \textbf{41} (2012), 262--281.
+Numbering follows
+\href{https://arxiv.org/abs/1001.0610v1}{arXiv:1001.0610v1}.
+
+\bibitem{Seymour}
+P.~Seymour,
+\href{https://doi.org/10.1006/jctb.1997.1749}{\emph{Two chromatic polynomial conjectures}},
+J. Combin. Theory Ser. B \textbf{70} (1997), 184--196.
+\end{thebibliography}
+\end{document}
